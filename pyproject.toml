@@ -1,0 +1,2 @@
+[tool.vercel.scripts]
+build = 'REHLA_ACADEMY_DB_DATABASE_URL="$REHLA_ACADEMY_DB_DATABASE_URL_UNPOOLED" python manage.py migrate --noinput'

@@ -4,6 +4,7 @@ Django settings for rehla_academy project.
 
 import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 from dotenv import load_dotenv
 
@@ -84,12 +85,31 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'rehla_academy.wsgi.application'
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+DATABASE_URL = os.getenv('REHLA_ACADEMY_DB_DATABASE_URL')
+
+if DATABASE_URL:
+    database = urlparse(DATABASE_URL)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': database.path.lstrip('/'),
+            'USER': unquote(database.username or ''),
+            'PASSWORD': unquote(database.password or ''),
+            'HOST': database.hostname,
+            'PORT': database.port or 5432,
+            'OPTIONS': {
+                'sslmode': 'require',
+            },
+            'DISABLE_SERVER_SIDE_CURSORS': True,
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {
