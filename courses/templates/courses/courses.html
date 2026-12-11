@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Courses" %}{% endblock %}
+
+{% block content %}
+<div class="hero-box fade-in">
+    <span class="hero-tag">{% trans "Rehla Academy" %}</span>
+    <h1>{% trans "Learn programming step by step" %}</h1>
+    <p>{% trans "Practical programming courses in simple Arabic." %}</p>
+    <div class="hero-actions">
+        <a href="#courses-list" class="btn">{% trans "Browse Courses" %}</a>
+        <a href="{% url 'blog:post_list' %}" class="btn btn-outline">{% trans "Read the Blog" %}</a>
+    </div>
+</div>
+
+<div class="section-head" id="courses-list">
+    <h2 class="section-title">{% trans "Courses" %}</h2>
+    <span class="count-pill">{{ courses|length }}</span>
+</div>
+
+<div class="cards-grid">
+    {% for course in courses %}
+        <a href="{% url 'courses:course_detail' course.slug %}" class="card card-clickable fade-in" style="animation-delay: {{ forloop.counter0 }}00ms;">
+            {% if course.thumbnail %}
+                <div class="card-img-wrap">
+                <img src="{{ course.thumbnail.url }}" alt="{% if request.LANGUAGE_CODE == 'en' and course.title_en %}{{ course.title_en }}{% else %}{{ course.title }}{% endif %}" class="card-img">
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h3>{% if request.LANGUAGE_CODE == 'en' and course.title_en %}{{ course.title_en }}{% else %}{{ course.title }}{% endif %}</h3>
+                <p class="card-text">{% if request.LANGUAGE_CODE == 'en' and course.description_en %}{{ course.description_en|truncatewords:22 }}{% else %}{{ course.description|truncatewords:22 }}{% endif %}</p>
+                <div class="card-footer">
+                    <span class="price">${{ course.price }}</span>
+                    {% if user.is_staff or course.id in enrolled_ids %}
+                        <span class="badge badge-open">{% trans "Unlocked" %}</span>
+                    {% else %}
+                        <span class="badge badge-locked">{% trans "Locked" %}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+    {% empty %}
+        <p class="empty-msg">{% trans "No courses available yet." %}</p>
+    {% endfor %}
+</div>
+{% endblock %}

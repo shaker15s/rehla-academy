@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% if request.LANGUAGE_CODE == 'en' and post.title_en %}{{ post.title_en }}{% else %}{{ post.title }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="post-detail fade-in">
+    <a href="{% url 'blog:post_list' %}" class="back-link">&larr; {% trans "Back to blog" %}</a>
+    <h1>{% if request.LANGUAGE_CODE == 'en' and post.title_en %}{{ post.title_en }}{% else %}{{ post.title }}{% endif %}</h1>
+    <div class="post-meta">
+        {% if post.author %}
+            <span class="author-tag">{{ post.author.username }}</span>
+        {% endif %}
+        <span class="post-date">{{ post.created_at|date:"Y-m-d" }}</span>
+    </div>
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{% if request.LANGUAGE_CODE == 'en' and post.title_en %}{{ post.title_en }}{% else %}{{ post.title }}{% endif %}" class="post-img">
+    {% endif %}
+    <div class="post-content">{% if request.LANGUAGE_CODE == 'en' and post.content_en %}{{ post.content_en|linebreaks }}{% else %}{{ post.content|linebreaks }}{% endif %}</div>
+    {% if post.source_url %}
+        <div class="source-box">
+            <strong>{% trans "Reference:" %}</strong>
+            <a href="{{ post.source_url }}" target="_blank" rel="noopener noreferrer">{{ post.source_url }}</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

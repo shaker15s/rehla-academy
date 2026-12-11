@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Blog" %}{% endblock %}
+
+{% block content %}
+<div class="hero-box hero-blog fade-in">
+    <span class="hero-tag">{% trans "Blog" %}</span>
+    <h1>{% trans "Articles & Programming Tips" %}</h1>
+    <p>{% trans "Practical guides on Python, Django, databases, and clean code." %}</p>
+</div>
+
+<div class="section-head">
+    <h2 class="section-title">{% trans "Latest Posts" %}</h2>
+    <span class="count-pill">{{ posts|length }}</span>
+</div>
+
+<div class="cards-grid">
+    {% for post in posts %}
+        <a href="{% url 'blog:post_detail' post.slug %}" class="card card-clickable fade-in" style="animation-delay: {{ forloop.counter0 }}00ms;">
+            {% if post.image %}
+                <div class="card-img-wrap">
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="card-img">
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <div class="post-card-meta">
+                    <span class="post-date">{{ post.created_at|date:"Y-m-d" }}</span>
+                    <span class="read-time">{% if request.LANGUAGE_CODE == 'en' and post.content_en %}{{ post.content_en|wordcount }}{% else %}{{ post.content|wordcount }}{% endif %} {% trans "words" %}</span>
+                </div>
+                <h3>{% if request.LANGUAGE_CODE == 'en' and post.title_en %}{{ post.title_en }}{% else %}{{ post.title }}{% endif %}</h3>
+                <p class="card-text">{% if request.LANGUAGE_CODE == 'en' and post.content_en %}{{ post.content_en|truncatewords:24 }}{% else %}{{ post.content|truncatewords:24 }}{% endif %}</p>
+                <div class="card-footer">
+                    <span class="author-tag">{% if post.author %}{{ post.author.username }}{% endif %}</span>
+                    <span class="read-more">{% trans "Read more" %} &rarr;</span>
+                </div>
+            </div>
+        </a>
+    {% empty %}
+        <p class="empty-msg">{% trans "No blog posts available yet." %}</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "Rehla Academy" %}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <a class="brand" href="{% url 'courses:course_list' %}">
+                <span class="brand-mark">R</span>
+                <span>{% trans "Rehla Academy" %}</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'courses:course_list' %}">{% trans "Courses" %}</a>
+                <a href="{% url 'blog:post_list' %}">{% trans "Blog" %}</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'admin:index' %}">{% trans "Admin" %}</a>
+                {% endif %}
+            </nav>
+
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <span class="user-pill">{{ user.username }}</span>
+                    <form action="{% url 'accounts:logout' %}" method="post" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline btn-sm">{% trans "Logout" %}</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-sm">{% trans "Login" %}</a>
+                    <a href="{% url 'accounts:register' %}" class="btn btn-sm">{% trans "Register" %}</a>
+                {% endif %}
+
+                <form action="{% url 'set_language' %}" method="post" class="inline-form">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                    <select name="language" class="lang-select" onchange="this.form.submit()">
+                        <option value="ar" {% if LANGUAGE_CODE == 'ar' %}selected{% endif %}>العربية</option>
+                        <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>{% trans "Rehla Academy" %}</h3>
+                    <p>{% trans "Practical programming courses in simple Arabic." %}</p>
+                </div>
+                <div class="footer-col">
+                    <h4>{% trans "Explore" %}</h4>
+                    <a href="{% url 'courses:course_list' %}">{% trans "Courses" %}</a>
+                    <a href="{% url 'blog:post_list' %}">{% trans "Blog" %}</a>
+                </div>
+                <div class="footer-col">
+                    <h4>{% trans "Account" %}</h4>
+                    {% if user.is_authenticated %}
+                        <span>{{ user.username }}</span>
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}">{% trans "Login" %}</a>
+                        <a href="{% url 'accounts:register' %}">{% trans "Register" %}</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 {% trans "Rehla Academy" %}</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

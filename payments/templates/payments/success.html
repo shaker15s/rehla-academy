@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Payment Successful" %}{% endblock %}
+
+{% block content %}
+<div class="status-card fade-in">
+    <h1>{% trans "Payment Successful" %}</h1>
+    {% if course %}
+        <p>{% trans "Your course is now unlocked:" %}</p>
+        <a href="{% url 'courses:course_detail' course.slug %}" class="btn">{{ course.title }}</a>
+    {% else %}
+        <p>{% trans "Your payment is being processed." %}</p>
+        <a href="{% url 'courses:course_list' %}" class="btn">{% trans "Back to courses" %}</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+Django>=6.0,<7.0
+pillow>=13.0.0
+python-dotenv>=1.0.0
+stripe>=17.0.0

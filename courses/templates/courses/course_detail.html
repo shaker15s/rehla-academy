@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% if request.LANGUAGE_CODE == 'en' and course.title_en %}{{ course.title_en }}{% else %}{{ course.title }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="course-detail fade-in">
+    <a href="{% url 'courses:course_list' %}" class="back-link">&larr; {% trans "Back to courses" %}</a>
+
+    <div class="detail-header">
+        <h1>{% if request.LANGUAGE_CODE == 'en' and course.title_en %}{{ course.title_en }}{% else %}{{ course.title }}{% endif %}</h1>
+        <div class="detail-meta">
+            <span class="price-tag">${{ course.price }}</span>
+            {% if has_access %}
+                <span class="badge badge-open">{% trans "Unlocked" %}</span>
+            {% else %}
+                <span class="badge badge-locked">{% trans "Locked" %}</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <p class="course-desc">{% if request.LANGUAGE_CODE == 'en' and course.description_en %}{{ course.description_en }}{% else %}{{ course.description }}{% endif %}</p>
+
+    {% if has_access %}
+        <div class="video-section">
+            <h2>{% trans "Course Video" %}</h2>
+            {% if course.video %}
+                <video controls class="course-video">
+                    <source src="{{ course.video.url }}" type="video/mp4">
+                </video>
+            {% elif course.video_url %}
+                <div class="video-embed-wrap">
+                    <iframe src="{{ course.video_url }}" title="{% if request.LANGUAGE_CODE == 'en' and course.title_en %}{{ course.title_en }}{% else %}{{ course.title }}{% endif %}" allowfullscreen></iframe>
+                </div>
+            {% endif %}
+            {% if course.video and course.video_url %}
+                <p style="margin-top: 8px; font-size: 0.9rem;">
+                    <a href="{{ course.video_url }}" target="_blank" rel="noopener noreferrer">{% trans "Open external video link" %}</a>
+                </p>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="locked-box">
+            <p>{% trans "This course is locked. Purchase it to unlock the video and comments." %}</p>
+            {% if user.is_authenticated %}
+                <form action="{% url 'payments:checkout' course.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">{% trans "Buy Course with Stripe" %}</button>
+                </form>
+            {% else %}
+                <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn">{% trans "Login to purchase" %}</a>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <div class="comments-section">
+        <h2>{% trans "Comments" %}</h2>
+
+        {% if has_access %}
+            <form method="post" class="comment-form">
+                {% csrf_token %}
+                {{ comment_form.as_p }}
+                <button type="submit" class="btn">{% trans "Post Comment" %}</button>
+            </form>
+        {% else %}
+            <p class="empty-msg">{% trans "You must purchase this course to comment." %}</p>
+        {% endif %}
+
+        {% for comment in comments %}
+            <div class="comment-box">
+                <div class="comment-head">
+                    <strong>{{ comment.user.username }}</strong>
+                    <span class="comment-date">{{ comment.created_at|date:"Y-m-d" }}</span>
+                </div>
+                <p>{{ comment.body }}</p>
+
+                {% if has_access %}
+                    <button type="button" class="btn-link reply-toggle" data-target="reply-form-{{ comment.id }}">
+                        {% trans "Reply" %}
+                    </button>
+
+                    <form method="post" id="reply-form-{{ comment.id }}" class="reply-form hidden">
+                        {% csrf_token %}
+                        <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                        <textarea name="body" rows="2" required></textarea>
+                        <button type="submit" class="btn btn-sm">{% trans "Send Reply" %}</button>
+                    </form>
+                {% endif %}
+
+                {% for reply in comment.replies.all %}
+                    <div class="reply-box">
+                        <div class="comment-head">
+                            <strong>{{ reply.user.username }}</strong>
+                            <span class="comment-date">{{ reply.created_at|date:"Y-m-d" }}</span>
+                        </div>
+                        <p>{{ reply.body }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% empty %}
+            <p class="empty-msg">{% trans "No comments yet." %}</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

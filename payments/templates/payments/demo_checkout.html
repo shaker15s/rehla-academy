@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Test Checkout" %}{% endblock %}
+
+{% block content %}
+<div class="auth-box fade-in">
+    <span class="badge badge-open">{% trans "Test Mode" %}</span>
+    <h1 style="margin-top: 10px;">{{ payment.course.title }}</h1>
+    <p class="price-tag">${{ payment.amount }}</p>
+    <p class="card-text" style="margin-bottom: 16px;">
+        {% trans "Enter Stripe test card details (e.g. 4242 4242 4242 4242):" %}
+    </p>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        <p>
+            <label for="card_name">{% trans "Cardholder Name" %}</label>
+            <input type="text" id="card_name" name="card_name" placeholder="Ahmed Ali" required>
+        </p>
+        <p>
+            <label for="card_number">{% trans "Card Number" %}</label>
+            <input type="text" id="card_number" name="card_number" placeholder="4242 4242 4242 4242" maxlength="19" required>
+        </p>
+        <div style="display: flex; gap: 12px;">
+            <p style="flex: 1;">
+                <label for="card_expiry">{% trans "Expiry" %}</label>
+                <input type="text" id="card_expiry" name="card_expiry" placeholder="12/28" maxlength="5" required>
+            </p>
+            <p style="flex: 1;">
+                <label for="card_cvc">{% trans "CVC" %}</label>
+                <input type="text" id="card_cvc" name="card_cvc" placeholder="424" maxlength="4" required>
+            </p>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 8px;">{% trans "Pay Now" %} (${{ payment.amount }})</button>
+    </form>
+
+    <div style="margin-top: 14px; text-align: center;">
+        <a href="{% url 'payments:cancel' %}?course={{ payment.course.slug }}" class="back-link">
+            {% trans "Cancel" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

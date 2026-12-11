@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Rehla Academy"
+msgstr "أكاديمية رحلة"
+
+msgid "Courses"
+msgstr "الكورسات"
+
+msgid "Blog"
+msgstr "المدونة"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Register"
+msgstr "إنشاء حساب"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Create Account"
+msgstr "إنشاء الحساب"
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "Unlocked"
+msgstr "مفتوحة"
+
+msgid "Locked"
+msgstr "مغلقة"
+
+msgid "No courses available yet."
+msgstr "لا توجد دورات متاحة بعد."
+
+msgid "Course Video"
+msgstr "فيديو الدورة"
+
+msgid "Comments"
+msgstr "التعليقات"
+
+msgid "Post Comment"
+msgstr "إضافة تعليق"
+
+msgid "Reply"
+msgstr "رد"
+
+msgid "Send Reply"
+msgstr "إرسال الرد"
+
+msgid "No comments yet."
+msgstr "لا توجد تعليقات بعد."
+
+msgid "This course is locked. Purchase it to unlock the video and comments."
+msgstr "هذه الدورة مغلقة. اشترِ الدورة لفتح الفيديو والتعليقات."
+
+msgid "Buy Course with Stripe"
+msgstr "شراء الدورة عبر Stripe"
+
+msgid "Login to purchase"
+msgstr "سجّل الدخول للشراء"
+
+msgid "Course Dashboard"
+msgstr "لوحة تحكم الدورات"
+
+msgid "Add New Course"
+msgstr "إضافة دورة جديدة"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "No courses created yet."
+msgstr "لم تتم إضافة دورات بعد."
+
+msgid "Edit Course"
+msgstr "تعديل الدورة"
+
+msgid "Add Course"
+msgstr "إضافة دورة"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Payment Successful"
+msgstr "تم الدفع بنجاح"
+
+msgid "Your course is now unlocked:"
+msgstr "تم فتح الدورة لك الآن:"
+
+msgid "Your payment is being processed."
+msgstr "جاري معالجة عملية الدفع."
+
+msgid "Back to courses"
+msgstr "العودة إلى الدورات"
+
+msgid "Payment Cancelled"
+msgstr "تم إلغاء الدفع"
+
+msgid "Back to course"
+msgstr "العودة إلى الدورة"
+
+msgid "No blog posts available yet."
+msgstr "لا توجد مقالات بعد."
+
+msgid "Account created successfully."
+msgstr "تم إنشاء الحساب بنجاح."
+
+msgid "You must purchase this course to comment."
+msgstr "يجب شراء هذه الدورة لإضافة تعليق."
+
+msgid "Comment posted."
+msgstr "تمت إضافة التعليق."
+
+msgid "Purchase this course to watch the video."
+msgstr "اشترِ هذه الدورة لمشاهدة الفيديو."
+
+msgid "Video not found."
+msgstr "ملف الفيديو غير موجود."
+
+msgid "Course created successfully."
+msgstr "تم إنشاء الدورة بنجاح."
+
+msgid "Course updated successfully."
+msgstr "تم تحديث الدورة بنجاح."
+
+msgid "Course deleted."
+msgstr "تم حذف الدورة."
+
+msgid "You already have access to this course."
+msgstr "لديك صلاحية الوصول لهذه الدورة بالفعل."
+
+msgid "Stripe API keys are not configured yet."
+msgstr "مفاتيح Stripe غير مضبوطة بعد."
+
+msgid "Admin"
+msgstr "لوحة الإدارة"
+
+msgid "Stripe Test Checkout"
+msgstr "بوابة دفع Stripe التجريبية"
+
+msgid "Confirm Test Payment"
+msgstr "تأكيد الدفع التجريبي"
+
+msgid "Cancel"
+msgstr "إلغاء"
