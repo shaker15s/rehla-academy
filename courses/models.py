@@ -23,7 +23,14 @@ class Course(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title, allow_unicode=True)
+            # Two items can have the same title, so add a number to keep the slug unique
+            base_slug = slugify(self.title, allow_unicode=True)
+            slug = base_slug
+            number = 2
+            while Course.objects.filter(slug=slug).exists():
+                slug = f'{base_slug}-{number}'
+                number += 1
+            self.slug = slug
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):

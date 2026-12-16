@@ -155,3 +155,75 @@ msgstr "تأكيد الدفع التجريبي"
 
 msgid "Cancel"
 msgstr "إلغاء"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Articles & Programming Tips"
+msgstr "مقالات ونصائح برمجية"
+
+msgid "Back to blog"
+msgstr "العودة إلى المدونة"
+
+msgid "Browse Courses"
+msgstr "تصفح الكورسات"
+
+msgid "Could not start Stripe checkout: "
+msgstr "تعذّر بدء الدفع عبر Stripe: "
+
+msgid "Explore"
+msgstr "استكشف"
+
+msgid "Latest Posts"
+msgstr "أحدث المقالات"
+
+msgid "Learn programming step by step"
+msgstr "تعلّم البرمجة خطوة بخطوة"
+
+msgid "Open external video link"
+msgstr "فتح رابط الفيديو الخارجي"
+
+msgid "Payment Failed"
+msgstr "فشل الدفع"
+
+msgid "Payment Pending"
+msgstr "الدفع قيد المراجعة"
+
+msgid "Payment Status"
+msgstr "حالة الدفع"
+
+msgid "Payment not found"
+msgstr "لم يتم العثور على الدفع"
+
+msgid "Practical guides on Python, Django, databases, and clean code."
+msgstr "شروحات عملية عن بايثون وجانغو وقواعد البيانات وكتابة كود نظيف."
+
+msgid "Practical programming courses in simple Arabic."
+msgstr "كورسات برمجة عملية بلغة عربية بسيطة."
+
+msgid "Read more"
+msgstr "اقرأ المزيد"
+
+msgid "Read the Blog"
+msgstr "اقرأ المدونة"
+
+msgid "Reference:"
+msgstr "المصدر:"
+
+msgid "Stripe is not configured yet."
+msgstr "لم يتم إعداد Stripe بعد."
+
+msgid "Try again"
+msgstr "حاول مرة أخرى"
+
+msgid "We could not find this payment. If you were charged, please contact us."
+msgstr "لم نجد عملية الدفع هذه. إذا تم خصم المبلغ منك، تواصل معنا."
+
+msgid "Your payment is not confirmed yet. The course will open once Stripe confirms it."
+msgstr "لم يتم تأكيد الدفع بعد. سيتم فتح الكورس بمجرد تأكيد Stripe للدفع."
+
+msgid "Your payment was not completed, so the course is still locked."
+msgstr "لم تكتمل عملية الدفع، لذلك ما زال الكورس مغلقًا."
+
+msgid "words"
+msgstr "كلمة"

@@ -1,5 +1,7 @@
 from django.conf import settings
-from django.db import models
+from django.db import models, transaction
+
+from courses.models import Enrollment
 
 
 class Payment(models.Model):
@@ -38,3 +40,12 @@ class Payment(models.Model):
 
     def __str__(self):
         return f'{self.user} - {self.course} ({self.status})'
+
+    def mark_as_paid(self, payment_intent=''):
+        # Used by the success page and the webhook.
+        # atomic() makes sure we never save "paid" without the enrollment (or the opposite).
+        with transaction.atomic():
+            self.status = self.STATUS_PAID
+            self.stripe_payment_intent = payment_intent or ''
+            self.save()
+            Enrollment.objects.get_or_create(user=self.user, course=self.course)

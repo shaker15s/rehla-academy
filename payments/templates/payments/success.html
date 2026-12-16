@@ -1,17 +1,29 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
-{% block title %}{% trans "Payment Successful" %}{% endblock %}
+{% block title %}{% trans "Payment Status" %}{% endblock %}
 
 {% block content %}
 <div class="status-card fade-in">
-    <h1>{% trans "Payment Successful" %}</h1>
-    {% if course %}
-        <p>{% trans "Your course is now unlocked:" %}</p>
-        <a href="{% url 'courses:course_detail' course.slug %}" class="btn">{{ course.title }}</a>
-    {% else %}
-        <p>{% trans "Your payment is being processed." %}</p>
+    {% if not payment %}
+        <h1>{% trans "Payment not found" %}</h1>
+        <p>{% trans "We could not find this payment. If you were charged, please contact us." %}</p>
         <a href="{% url 'courses:course_list' %}" class="btn">{% trans "Back to courses" %}</a>
+
+    {% elif payment.status == 'paid' %}
+        <h1>{% trans "Payment Successful" %}</h1>
+        <p>{% trans "Your course is now unlocked:" %}</p>
+        <a href="{% url 'courses:course_detail' payment.course.slug %}" class="btn">{{ payment.course.title }}</a>
+
+    {% elif payment.status == 'pending' %}
+        <h1>{% trans "Payment Pending" %}</h1>
+        <p>{% trans "Your payment is not confirmed yet. The course will open once Stripe confirms it." %}</p>
+        <a href="{% url 'courses:course_detail' payment.course.slug %}" class="btn">{% trans "Back to course" %}</a>
+
+    {% else %}
+        <h1>{% trans "Payment Failed" %}</h1>
+        <p>{% trans "Your payment was not completed, so the course is still locked." %}</p>
+        <a href="{% url 'courses:course_detail' payment.course.slug %}" class="btn">{% trans "Try again" %}</a>
     {% endif %}
 </div>
 {% endblock %}

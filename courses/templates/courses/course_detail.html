@@ -25,8 +25,8 @@
         <div class="video-section">
             <h2>{% trans "Course Video" %}</h2>
             {% if course.video %}
-                <video controls class="course-video">
-                    <source src="{{ course.video.url }}" type="video/mp4">
+                <video controls controlsList="nodownload" class="course-video">
+                    <source src="{% url 'courses:course_video' course.slug %}" type="video/mp4">
                 </video>
             {% elif course.video_url %}
                 <div class="video-embed-wrap">

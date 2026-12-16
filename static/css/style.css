@@ -743,6 +743,11 @@ a:hover {
     .footer-grid {
         grid-template-columns: 1fr;
     }
+
+    /* On phones the navbar takes two lines, so don't keep it fixed over the content */
+    .navbar {
+        position: static;
+    }
 }
 
 /* Entry motion */

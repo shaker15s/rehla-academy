@@ -3,10 +3,10 @@ URL configuration for rehla_academy project.
 """
 
 from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
 from django.views.generic import RedirectView
+from django.views.static import serve
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -16,7 +16,11 @@ urlpatterns = [
     path('courses/', include('courses.urls')),
     path('payments/', include('payments.urls')),
     path('blog/', include('blog.urls')),
-]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    # Only images are public. Course videos go through courses:course_video
+    re_path(
+        r'^media/(?P<path>(courses/thumbnails|blog/images)/.+)$',
+        serve,
+        {'document_root': settings.MEDIA_ROOT},
+    ),
+]

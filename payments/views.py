@@ -71,24 +71,21 @@ def create_checkout_session(request, course_id):
 @login_required
 def payment_success(request):
     session_id = request.GET.get('session_id')
-    course = None
-
+    payment = None
     if session_id:
+        payment = Payment.objects.filter(stripe_session_id=session_id, user=request.user).first()
+
+    # Ask Stripe about the real status instead of trusting the redirect
+    if payment and payment.status == Payment.STATUS_PENDING:
         try:
             session = stripe.checkout.Session.retrieve(session_id)
         except stripe.error.StripeError:
             session = None
 
         if session and session.payment_status == 'paid':
-            payment = Payment.objects.filter(stripe_session_id=session_id, user=request.user).first()
-            if payment:
-                payment.status = Payment.STATUS_PAID
-                payment.stripe_payment_intent = session.payment_intent or ''
-                payment.save()
-                Enrollment.objects.get_or_create(user=request.user, course=payment.course)
-                course = payment.course
+            payment.mark_as_paid(session.payment_intent)
 
-    return render(request, 'payments/success.html', {'course': course})
+    return render(request, 'payments/success.html', {'payment': payment})
 
 
 def payment_cancel(request):
@@ -109,14 +106,20 @@ def stripe_webhook(request):
     except (ValueError, stripe.error.SignatureVerificationError):
         return HttpResponse(status=400)
 
-    if event['type'] == 'checkout.session.completed':
-        session = event['data']['object']
+    session = event['data']['object']
+    payment = Payment.objects.filter(stripe_session_id=session['id']).first()
+
+    if payment and event['type'] == 'checkout.session.completed':
         if session.get('payment_status') == 'paid':
-            payment = Payment.objects.filter(stripe_session_id=session['id']).first()
-            if payment:
-                payment.status = Payment.STATUS_PAID
-                payment.stripe_payment_intent = session.get('payment_intent') or ''
-                payment.save()
-                Enrollment.objects.get_or_create(user=payment.user, course=payment.course)
+            payment.mark_as_paid(session.get('payment_intent'))
+
+    if payment and event['type'] == 'checkout.session.expired':
+        if payment.status == Payment.STATUS_PENDING:
+            payment.status = Payment.STATUS_CANCELLED
+            payment.save()
+
+    if payment and event['type'] == 'checkout.session.async_payment_failed':
+        payment.status = Payment.STATUS_FAILED
+        payment.save()
 
     return HttpResponse(status=200)

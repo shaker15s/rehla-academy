@@ -1,0 +1,126 @@
+{
+  "courses": [
+    {
+      "title": "أساسيات بايثون للمبتدئين",
+      "title_en": "Python Basics for Beginners",
+      "slug": "python-basics",
+      "description": "كورس عملي يشرح المتغيرات، الجمل الشرطية، اللوب، والدوال في بايثون خطوة بخطوة مع أمثلة بسيطة وتطبيقات.",
+      "description_en": "A practical course covering variables, conditions, loops, and functions in Python, step by step with simple examples and exercises.",
+      "price": "19.00",
+      "thumbnail": "courses/thumbnails/python-basics-real.jpg",
+      "video": "courses/videos/python-basics-real.mp4",
+      "video_url": "https://www.youtube.com/embed/rfscVS0vtbw"
+    },
+    {
+      "title": "بناء مواقع الويب بجانغو",
+      "title_en": "Build Websites with Django",
+      "slug": "django-web-dev",
+      "description": "تعلّم إزاي تبني موقع كامل بجانغو من الصفر: الموديلز، الـ Views، القوالب، لوحة الأدمن، ونظام تسجيل الدخول.",
+      "description_en": "Learn to build a complete website with Django from scratch: models, views, templates, the admin site, and user login.",
+      "price": "29.00",
+      "thumbnail": "courses/thumbnails/django-web-dev-real.jpg",
+      "video": "courses/videos/django-web-dev-real.mp4",
+      "video_url": "https://www.youtube.com/embed/_uQrJ0TkZlc"
+    },
+    {
+      "title": "تطبيق عملي: متجر إلكتروني وربط الدفع",
+      "title_en": "Project: An Online Store with Payments",
+      "slug": "django-stripe-store",
+      "description": "تطبيق عملي على بناء متجر بسيط بجانغو وربطه ببوابة الدفع Stripe مع متابعة الطلبات والـ Webhooks.",
+      "description_en": "Build a simple online store with Django, connect it to Stripe test payments, and follow orders and webhooks.",
+      "price": "35.00",
+      "thumbnail": "courses/thumbnails/django-stripe-store-real.jpg",
+      "video": "courses/videos/django-stripe-store-real.mp4",
+      "video_url": "https://www.youtube.com/embed/UrsmFxEIp5k"
+    },
+    {
+      "title": "تصميم واجهات الويب بـ HTML & CSS",
+      "title_en": "Web Interface Design with HTML & CSS",
+      "slug": "html-css-modern-ui",
+      "description": "اتعلم بناء صفحات ويب متجاوبة من الصفر باستخدام Flexbox و Grid والأنيميشن البسيط من غير تعقيد.",
+      "description_en": "Learn to build responsive web pages from scratch with Flexbox, Grid, and simple animations.",
+      "price": "15.00",
+      "thumbnail": "courses/thumbnails/html-css-modern-ui-real.jpg",
+      "video": "courses/videos/html-css-modern-ui-real.mp4",
+      "video_url": "https://www.youtube.com/embed/kqtD5dpn9CC"
+    },
+    {
+      "title": "قواعد البيانات و SQL للمبرمجين",
+      "title_en": "Databases and SQL for Developers",
+      "slug": "sql-databases-course",
+      "description": "افهم تصميم الجداول، العلاقات، الاستعلامات السريعة، وازاي تتجنب مشاكل الأداء في تطبيقات الويب.",
+      "description_en": "Learn table design, relationships, efficient queries, and ways to avoid performance problems in web apps.",
+      "price": "24.00",
+      "thumbnail": "courses/thumbnails/sql-databases-course-real.jpg",
+      "video": "courses/videos/sql-databases-course-real.mp4",
+      "video_url": "https://www.youtube.com/embed/rfscVS0vtbw"
+    },
+    {
+      "title": "بناء REST APIs باستخدام Django REST Framework",
+      "title_en": "Build REST APIs with Django REST Framework",
+      "slug": "django-rest-framework-api",
+      "description": "اربط الباك إند بتطبيقات الموبايل والفرونت إند عن طريق Serializers و ViewSets و JWT Authentication.",
+      "description_en": "Connect a backend to mobile and frontend apps with serializers, viewsets, and JWT authentication.",
+      "price": "39.00",
+      "thumbnail": "courses/thumbnails/django-rest-framework-api-real.jpg",
+      "video": "courses/videos/django-rest-framework-api-real.mp4",
+      "video_url": "https://www.youtube.com/embed/_uQrJ0TkZlc"
+    }
+  ],
+  "posts": [
+    {
+      "title": "إزاي تبدأ في البرمجة من الصفر من غير تشتت",
+      "title_en": "How to Start Programming Without Getting Distracted",
+      "slug": "how-to-start-programming",
+      "content": "أكبر غلطة بيقع فيها أي حد بيبدأ يتعلم برمجة هي إنه يتفرج على 5 كورسات في نفس الوقت وينط من لغة للتانية.\n\n1. اختار لغة واحدة واضحة:\nبايثون ممتازة للبداية لأن طريقة كتابتها قريبة من الإنجليزي ومفيهاش تعقيد في الـ Syntax، وبتفتحلك مجالات زي الويب (Django) وتحليل البيانات والأتمتة.\n\n2. طبّق بإيدك بعد كل درس:\nالمشاهدة لوحدها بتديك إحساس وهمي إنك فاهم. اقفل الفيديو واكتب الكود من دماغك، ولو طلعلك Error اقرأه وحاول تصلحه بنفسك.\n\n3. ابني مشاريع صغيرة حقيقية:\nابدأ بآلة حاسبة، بعدين To-Do List، بعدين مدونة بسيطة بجانغو. كل مشروع صغير بيثبّت الأساسيات في دماغك أضعاف المذاكرة النظرية.",
+      "content_en": "One common mistake when learning programming is watching five courses at once and jumping from one language to another.\n\n1. Pick one language: Python is a good place to start. Its syntax is readable, and it can be used for web development with Django, data analysis, and automation.\n\n2. Practice after every lesson: Watching a video can make you feel as if you understand. Close it and write the code yourself. If you get an error, read it and try to fix it.\n\n3. Build small projects: Start with a calculator, then a to-do list, and then a simple Django blog. Small projects help you remember the basics better than theory alone.",
+      "image": "blog/images/how-to-start-programming-real.jpg",
+      "source_url": "https://realpython.com/learning-paths/python-best-practices/"
+    },
+    {
+      "title": "الفرق بين Django و Flask وإمتى تختار كل واحد",
+      "title_en": "Django vs Flask: When Should You Choose Each?",
+      "slug": "django-vs-flask",
+      "content": "سؤال بيتكرر دايماً في مجتمع بايثون: أبدأ بـ Django ولا Flask؟ الإجابة بتعتمد على نوع المشروع اللي بتبنيه.\n\nإمتى تختار Django:\nجانغو شغال بمبدأ Batteries-Included، يعني جاي معاه لوحة أدمن جاهزة، نظام مستخدمين وصلاحيات، ORM قوي، وحماية تلقائية من ثغرات زي CSRF و SQL Injection. لو بتبني منصة كورسات، متجر، أو موقع كامل بسرعة، جانغو هينجز معاك وقت كبير.\n\nإمتى تختار Flask:\nفلاسك Micro-framework خفيف جداً، بيديك الأساسيات بس ويسيبك تختار كل مكتبة بنفسك. ممتاز للـ Microservices أو لو بتعمل API صغير وعايز تحكم كامل في كل تفصيلة.\n\nالخلاصة:\nلو هدفك تشتغل في شركات أو تبني منتجات متكاملة بسرعة، ابدأ بجانغو.",
+      "content_en": "A common question in the Python community is: should I start with Django or Flask? It depends on the kind of project you want to build.\n\nWhen to choose Django:\nDjango follows a batteries-included approach. It comes with an admin site, user accounts and permissions, a strong ORM, and protection against common issues such as CSRF and SQL injection. It can save time when building a course platform, store, or complete website.\n\nWhen to choose Flask:\nFlask is a small framework that gives you the basics and lets you choose the other libraries yourself. It can work well for a small API or a project where you want to choose each part.\n\nIn short:\nIf you want to build complete products quickly, Django is a good place to start.",
+      "image": "blog/images/django-vs-flask-real.jpg",
+      "source_url": "https://realpython.com/tutorials/django/"
+    },
+    {
+      "title": "أهم 6 أخطاء بيقع فيها المبتدئ في جانغو (وحلولها)",
+      "title_en": "Six Common Django Mistakes Beginners Make (and How to Avoid Them)",
+      "slug": "django-beginner-mistakes",
+      "content": "من واقع مراجعة مشاريع المبتدئين وتوجيهات مجتمع Real Python، دي أكتر أخطاء بتتكرر:\n\n1. عدم استخدام Virtual Environment:\nلازم تعزل مكتبات كل مشروع بـ venv عشان إصدارات المشاريع متضربش في بعضها.\n\n2. كتابة مفاتيح الـ API و SECRET_KEY جوه settings.py:\nدايماً استخدم ملف .env ومكتبة زي python-dotenv عشان لو رفعت الكود على GitHub بياناتك متتسربش.\n\n3. نسيان {% csrf_token %} في فورم الـ POST:\nجانغو بيمنع أي طلب POST من غير التوكن ده كحماية للمستخدمين.\n\n4. مشكلة الـ N+1 Queries:\nلما تجيب قائمة كورسات وبعدين جوه اللوب تطلب بيانات مرتبطة، بتعمل استعلامات زيادة للداتابيز. الحل هو استخدام select_related و prefetch_related.\n\n5. ترك DEBUG=True على السيرفر الحقيقي:\nعلى الإنتاج لازم DEBUG=False عشان متكشفش تفاصيل الكود والإعدادات للمستخدمين.\n\n6. حشو كل اللوجيك جوه الـ Views:\nخلّي الـ View خفيف للـ Request/Response، وانقل حسابات الداتابيز للموديلز أو لملف خدمات.",
+      "content_en": "These are some mistakes that often appear in beginner projects:\n\n1. Skipping a virtual environment: Use a venv for each project so package versions do not conflict.\n\n2. Putting API keys or SECRET_KEY in settings.py: Read them from an environment file with a package such as python-dotenv, and keep that file out of GitHub.\n\n3. Forgetting {% csrf_token %} in a POST form: Django uses this token to protect users from forged requests.\n\n4. Creating N+1 queries: Loading related data inside a loop can send many extra database queries. select_related and prefetch_related can help when used for the right relationships.\n\n5. Leaving DEBUG=True on a public server: Set DEBUG=False in production so users do not see detailed error pages.\n\n6. Putting all logic in views: Keep views focused on the request and response, and move reusable database work to a suitable place.",
+      "image": "blog/images/django-beginner-mistakes-real.jpg",
+      "source_url": "https://realpython.com/django-setup-guide/"
+    },
+    {
+      "title": "قواعد كتابة كود بايثون نظيف (Clean Code) زي المحترفين",
+      "title_en": "Practical Rules for Clear Python Code",
+      "slug": "python-clean-code-tips",
+      "content": "الكود بيتقرأ أكتر بكتير ما بيتكتب. عشان كده مجتمع بايثون بيركز جداً على الوضوح والبساطة (PEP 8):\n\n1. أسماء واضحة ومعبّرة:\nبلاش تسمي متغيرات x و d و temp. سمّيها active_users أو course_price عشان اللي يقرأ الكود بعدك يفهمه من غير تخمين.\n\n2. التزم بتسمية PEP 8:\nاستخدم snake_case للدوال والمتغيرات، و PascalCase للكلاسات، و UPPER_CASE للثوابت.\n\n3. قلّل التداخل (Flat is better than nested):\nبدل ما تحط 4 شروط if جوه بعض، استخدم Early Return (ارجع بدري لو الشرط متحققش) عشان الكود يفضل مفرود وسهل القراءة.\n\n4. استخدم F-Strings و List Comprehensions:\nالـ f-strings أسرع وأوضح بكتير من + أو .format()، والـ List Comprehension بتختصر اللوب البسيط في سطر واحد نظيف.\n\n5. احذر من Mutable Default Arguments:\nما تحطش list فاضية كـ default value في دالة (def add(x, items=[])) لأنها بتتشارك بين كل النداءات؛ استخدم None جوه الدالة.",
+      "content_en": "Code is read more often than it is written, so clarity matters. Python's PEP 8 guide offers useful conventions.\n\n1. Choose clear names: Names such as active_users or course_price help the next reader understand the code.\n\n2. Follow common naming styles: Use snake_case for functions and variables, PascalCase for classes, and UPPER_CASE for constants.\n\n3. Avoid deep nesting: Instead of putting many if statements inside each other, return early when a condition is not met.\n\n4. Use f-strings and simple comprehensions when they make the code easier to read.\n\n5. Be careful with mutable default values: A list used as a default argument is shared between calls. Use None and create a new list inside the function instead.",
+      "image": "blog/images/python-clean-code-tips-real.jpg",
+      "source_url": "https://realpython.com/python-pep8/"
+    },
+    {
+      "title": "إزاي تسرّع الداتابيز في جانغو وتتجنب بطء الصفحات",
+      "title_en": "How to Speed Up Django Database Queries",
+      "slug": "django-orm-performance",
+      "content": "ممكن موقعك يكون شغال كويس مع 10 مستخدمين، لكن أول ما البيانات تكبر تلاقي الصفحة بتاخد ثواني عشان تفتح. السبب غالباً في طريقة استخدام الـ ORM.\n\n1. افهم select_related و prefetch_related:\nلو عندك ForeignKey (زي الكومنت وصاحبه)، استخدم select_related('user') عشان يجيبهم في JOIN واحدة.\nولو عندك علاقات عكسية أو ManyToMany (زي الكومنت والردود)، استخدم prefetch_related('replies').\n\n2. استخدم values_list لو محتاج حقل واحد:\nبدل ما تحمل كائنات كاملة من الداتابيز وانت محتاج الـ IDs بس، استخدم values_list('id', flat=True) زي ما بنعمل في التحقق من اشتراكات الطالب.\n\n3. استخدم الفهارس (Indexes) والـ Pagination:\nمتعرضش 1000 مقال في صفحة واحدة؛ قسّمهم بـ Paginator وخلي الحقول اللي بتبحث بيها دايماً مفهرسة.",
+      "content_en": "A site may feel fast with ten users, then slow down as its data grows. The way a page uses the ORM can be part of the reason.\n\n1. Learn select_related and prefetch_related: For a ForeignKey, such as a comment's author, select_related can fetch related data with a join. For reverse or many-to-many relationships, prefetch_related can reduce extra queries.\n\n2. Use values_list when you only need one field: Instead of loading full objects when you only need IDs, use values_list('id', flat=True).\n\n3. Consider indexes and pagination: Do not show a thousand posts on one page. Django's Paginator can split them into pages, and indexes can help fields that are searched often.",
+      "image": "blog/images/django-orm-performance-real.jpg",
+      "source_url": "https://realpython.com/topics/databases/"
+    },
+    {
+      "title": "ليه بنحتاج Stripe Webhook ومبنكتفيش بصفحة النجاح؟",
+      "title_en": "Why Stripe Webhooks Matter Beyond the Success Page",
+      "slug": "stripe-webhooks-explained",
+      "content": "لما تربط موقعك ببوابة دفع زي Stripe، المبتدئ غالباً بيفتح الكورس للطالب أول ما يرجع على رابط /payments/success/ وبس.\n\nالمشكلة فين؟\nتخيل الطالب دفع بالفيزا، بس النت فصل عنده أو قفل المتصفح قبل ما Stripe يحوّله لصفحة النجاح! كده الفلوس اتخصمت والكورس متفتحش.\n\nالحل هو الـ Webhook:\nسيرفر Stripe نفسه بيبعت طلب POST خلف الكواليس لسيرفرك (/payments/webhook/) يأكد إن الدفع تم بنجاح.\n\nأهم نقطتين في الـ Webhook:\n1. التحقق من التوقيع (Signature Verification) باستخدام STRIPE_WEBHOOK_SECRET عشان محدش يزور الطلب.\n2. استخدام get_or_create عند تفعيل الاشتراك عشان لو صفحة النجاح والـ Webhook اشتغلوا مع بعض ميحصلش تكرار.",
+      "content_en": "When connecting a site to Stripe, a beginner may unlock a course as soon as the student returns to /payments/success/.\n\nWhat can go wrong?\nThe student might pay, then lose the connection or close the browser before Stripe redirects them. The payment may succeed while the course stays locked.\n\nA webhook helps:\nStripe's server sends a POST request to your server at /payments/webhook/ to report that an event happened.\n\nTwo important points:\n1. Verify the signature with STRIPE_WEBHOOK_SECRET so an attacker cannot fake the request.\n2. Use get_or_create when creating an enrollment so the success page and webhook do not create duplicates.",
+      "image": "",
+      "source_url": "https://docs.stripe.com/webhooks"
+    }
+  ]
+}
